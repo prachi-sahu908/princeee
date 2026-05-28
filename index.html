@@ -1,0 +1,662 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BIRTHDAY SURPRIES❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+background:#fff4f6;
+overflow-x:hidden;
+position:relative;
+}
+
+/* BACKGROUND */
+
+.bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:0;
+}
+
+.wave{
+position:absolute;
+width:500px;
+height:500px;
+background:linear-gradient(135deg,#5c0017,#98002e);
+border-radius:45%;
+opacity:0.95;
+filter:blur(1px);
+}
+
+.wave1{
+top:-220px;
+left:-120px;
+transform:rotate(20deg);
+}
+
+.wave2{
+bottom:-250px;
+right:-120px;
+transform:rotate(-20deg);
+}
+
+.wave3{
+top:35%;
+left:-180px;
+width:350px;
+height:350px;
+opacity:0.2;
+}
+
+.wave4{
+top:10%;
+right:-120px;
+width:300px;
+height:300px;
+opacity:0.2;
+}
+
+/* GRID */
+
+.grid{
+position:fixed;
+width:100%;
+height:100%;
+display:grid;
+grid-template-columns:repeat(20,1fr);
+grid-template-rows:repeat(20,1fr);
+z-index:1;
+}
+
+.grid div{
+border:1px solid rgba(92,0,23,0.05);
+}
+
+/* MAIN CONTAINER */
+
+.container{
+position:relative;
+z-index:2;
+width:100%;
+max-width:720px;
+background:rgb(229, 191, 191);
+padding:30px;
+border-radius:30px;
+box-shadow:0 15px 40px rgba(0,0,0,0.15);
+text-align:center;
+animation:fade 1s;
+
+max-height:92vh;
+overflow-y:auto;
+
+scroll-behavior:smooth;
+}
+
+/* SCROLLBAR */
+
+.container::-webkit-scrollbar{
+width:6px;
+}
+
+.container::-webkit-scrollbar-thumb{
+background:#98002e;
+border-radius:10px;
+}
+
+/* SCREEN */
+
+.screen{
+display:none;
+}
+
+.active{
+display:block;
+}
+
+/* TEXT */
+
+h1{
+font-size:2.5rem;
+color:#7a001f;
+margin-bottom:20px;
+}
+
+.big{
+font-size:3rem;
+font-weight:bold;
+color:#98002e;
+margin-bottom:20px;
+}
+
+.small{
+font-size:1.2rem;
+line-height:1.9;
+color:#444;
+}
+
+/* BUTTONS */
+
+button{
+padding:13px 32px;
+border:none;
+border-radius:35px;
+margin:10px;
+font-size:1rem;
+cursor:pointer;
+background:linear-gradient(135deg,#5c0017,#b1003a);
+color:white;
+transition:0.3s;
+box-shadow:0 8px 18px rgba(92,0,23,0.2);
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+/* ENVELOPE */
+
+.envelope{
+margin:auto;
+margin-top:20px;
+width:340px;
+height:220px;
+background:linear-gradient(135deg,#6d001c,#b1003a);
+border-radius:18px;
+position:relative;
+cursor:pointer;
+overflow:hidden;
+box-shadow:0 12px 25px rgba(0,0,0,0.2);
+}
+
+.envelope:before{
+content:'';
+position:absolute;
+width:100%;
+height:100%;
+background:#d1004a;
+clip-path:polygon(0 0,50% 60%,100% 0);
+}
+
+.heart{
+position:absolute;
+top:92px;
+left:50%;
+transform:translateX(-50%);
+font-size:35px;
+z-index:5;
+}
+
+.envelope-text{
+position:absolute;
+bottom:22px;
+width:100%;
+text-align:center;
+font-size:1.3rem;
+font-weight:bold;
+color:white;
+z-index:5;
+}
+
+/* LETTER */
+
+.letter{
+display:none;
+margin-top:25px;
+padding:28px;
+background:#e6b6c3;
+border-radius:22px;
+border:2px dashed #d1004a;
+animation:fade 1s;
+line-height:2;
+font-size:1.1rem;
+color:#333;
+}
+
+/* GIFT */
+
+.gift{
+cursor:pointer;
+animation:bounce 1.5s infinite;
+margin-top:10px;
+}
+
+.gift img{
+width:250px;
+max-width:100%;
+}
+
+/* HUG */
+
+.hug-box{
+display:none;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+margin-top:20px;
+animation:fade 1s;
+}
+
+.hug-gif{
+width:280px;
+max-width:100%;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+.hug-text{
+margin-top:20px;
+font-size:2rem;
+font-weight:bold;
+color:#710523;
+}
+
+/* FINAL IMAGE */
+
+.final-image{
+width:320px;
+max-width:90%;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+animation:fade 1s;
+}
+
+/* ANIMATION */
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-12px);
+}
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(15px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:768px){
+
+.container{
+padding:20px;
+border-radius:22px;
+max-height:93vh;
+}
+
+h1{
+font-size:2rem;
+}
+
+.big{
+font-size:2.1rem;
+}
+
+.small{
+font-size:1rem;
+line-height:1.7;
+}
+
+.envelope{
+width:280px;
+height:190px;
+}
+
+.hug-gif{
+width:220px;
+}
+
+.final-image{
+width:250px;
+}
+
+button{
+padding:12px 24px;
+font-size:0.95rem;
+}
+
+}
+
+/* EXTRA SMALL MOBILE */
+
+@media(max-width:480px){
+
+.container{
+padding:15px;
+}
+
+h1{
+font-size:1.6rem;
+}
+
+.big{
+font-size:1.8rem;
+}
+
+.small{
+font-size:0.95rem;
+}
+
+.envelope{
+width:240px;
+height:170px;
+}
+
+.gift img{
+width:200px;
+}
+
+.final-image{
+width:220px;
+}
+
+.hug-text{
+font-size:1.4rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="bg">
+
+<div class="wave wave1"></div>
+<div class="wave wave2"></div>
+<div class="wave wave3"></div>
+<div class="wave wave4"></div>
+
+</div>
+
+<!-- GRID -->
+
+<div class="grid">
+
+<script>
+for(let i=0;i<400;i++){
+document.write("<div></div>");
+}
+</script>
+
+</div>
+
+<!-- MAIN CARD -->
+
+<div class="container">
+
+<!-- SCREEN 1 -->
+
+<div class="screen active" id="screen1">
+
+<h1>Hey!!!</h1>
+
+<div class="small">
+
+<img src="1.jpg" width="100"><br><br>
+
+"I made something for you ❤️<br>
+Do you want see? 👀🤌🏻🫠"
+
+</div>
+
+<br>
+
+<button onclick="yesBtn()">YES</button>
+<button onclick="noBtn()">NO</button>
+
+</div>
+
+<!-- SCREEN NO -->
+
+<div class="screen" id="screenNo">
+
+<h1>HOW DARE YOU 😤🤌🏻</h1>
+
+<img src="2.jpg" width="100">
+
+<br><br>
+
+<button onclick="goBack()">GO BACK</button>
+
+</div>
+
+<!-- SCREEN 2 -->
+
+<div class="screen" id="screen2">
+
+<h1>THANKS FOR SEE THIS SURPRIES❤️🧿</h1>
+
+<img src="3.jpg" width="100">
+
+<br><br>
+
+<button onclick="nextScreen('screen3')">
+NEXT✨
+</button>
+
+</div>
+
+<!-- SCREEN 3 -->
+
+<div class="screen" id="screen3">
+
+<div class="big">
+HAPPY BIRTHDAY BBG🎂
+</div>
+
+<div class="small">
+
+“Happy Birthday to the person who holds a special place in my heart❤️”
+
+<br><br>
+
+Even if words are never enough,✨
+I just want you to know that you are deeply loved,
+appreciated, and cherished.❤️🫠<br><br>
+
+I wish you endless happiness and a beautiful life ahead✨
+
+</div>
+
+<br>
+
+<button onclick="nextScreen('screen4')">
+NEXT✨
+</button>
+
+</div>
+
+<!-- SCREEN 4 -->
+
+<div class="screen" id="screen4">
+
+<div class="envelope" onclick="openLetter()">
+
+<div class="heart">❤️</div>
+
+<div class="envelope-text">
+TAP HERE✨
+</div>
+
+</div>
+
+<div class="letter" id="letter">
+
+<h2>FOR YOU❤️</h2>
+
+<br>
+
+“I talked to you, I loved you too,🤌🏻❤️
+and in the end I hurt you.❤️‍🩹
+
+But no matter what happens,
+if you ever feel that nobody loves you,🫠
+remember that my love for you
+is limitless and endless.”🤌🏻💞🎀
+
+<br><br>
+
+LOVEEEE YOUU🤌🏻🫀
+
+<br><br>
+
+<button onclick="nextScreen('screen5')">
+NEXT✨
+</button>
+
+</div>
+
+</div>
+
+<!-- SCREEN 5 -->
+
+<div class="screen" id="screen5">
+
+<h1>HERE SURPRIES FOR YOU!!❤️</h1>
+
+<div class="gift" onclick="openGift()">
+
+<img src="G.jpg">
+
+</div>
+
+<div class="hug-box" id="hugBox">
+
+<img
+src="https://i.redd.it/8ujgm2pbwr241.gif"
+class="hug-gif"
+alt="hug gif"
+/>
+
+<div class="hug-text">
+HERE IS VIRTUAL HUG FOR YOU🫂❤️
+</div>
+
+<br>
+
+<button onclick="nextScreen('screen6')">
+NEXT✨
+</button>
+
+</div>
+
+</div>
+
+<!-- SCREEN 6 -->
+
+<div class="screen" id="screen6">
+
+<h1>I HOPE THIS MAKES YOU SMILE❤️🧿</h1>
+
+<br>
+
+<img
+src="P.jpeg"
+class="final-image"
+alt="special image"
+/>
+
+<br><br>
+
+<div class="small">
+
+FOREVER MY FAVORITE PERSON❤️
+
+<br><br>
+
+I LOVEE YOUU SO MUCHHHHHH❤️🧿
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function yesBtn(){
+
+document.getElementById("screen1").classList.remove("active");
+document.getElementById("screen2").classList.add("active");
+
+}
+
+function noBtn(){
+
+document.getElementById("screen1").classList.remove("active");
+document.getElementById("screenNo").classList.add("active");
+
+}
+
+function goBack(){
+
+document.getElementById("screenNo").classList.remove("active");
+document.getElementById("screen1").classList.add("active");
+
+}
+
+function nextScreen(id){
+
+let screens=document.querySelectorAll(".screen");
+
+screens.forEach(screen=>{
+screen.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+document.querySelector(".container").scrollTop = 0;
+
+}
+
+function openLetter(){
+
+document.getElementById("letter").style.display="block";
+
+}
+
+function openGift(){
+
+document.getElementById("hugBox").style.display="flex";
+
+}
+
+</script>
+
+</body>
+</html>
+```
